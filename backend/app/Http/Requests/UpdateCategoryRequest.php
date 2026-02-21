@@ -25,4 +25,16 @@ class UpdateCategoryRequest extends FormRequest
             'name' => 'required|string|max:255',
         ];
     }
+
+    /**
+     * Get custom messages for validator errors.
+     */
+    public function messages(): array
+    {
+        return [
+            'name.required' => "El campo 'name' es obligatorio",
+            'name.string' => "El campo 'name' debe ser texto",
+            'name.max' => "El campo 'name' no debe exceder 255 caracteres",
+        ];
+    }
 }
